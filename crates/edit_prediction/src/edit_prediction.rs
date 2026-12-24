@@ -81,7 +81,6 @@ pub mod example_spec;
 pub mod fim;
 mod license_detection;
 pub mod metrics;
-pub mod ollama;
 mod onboarding_modal;
 mod prediction;
 pub mod sweep_prompt;

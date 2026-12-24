@@ -5260,7 +5260,6 @@ dependencies = [
  "lsp",
  "managed_resources",
  "menu",
- "ollama",
  "parking_lot",
  "postage",
  "pretty_assertions",
@@ -9889,7 +9888,6 @@ dependencies = [
  "log",
  "menu",
  "mistral",
- "ollama",
  "open_ai",
  "open_router",
  "openai_subscribed",
@@ -12656,19 +12654,6 @@ dependencies = [
  "tower-http 0.6.11",
  "url",
  "web-time",
-]
-
-[[package]]
-name = "ollama"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "futures 0.3.34",
- "gpui_http_client",
- "schemars 1.0.4",
- "serde",
- "serde_json",
- "settings_content",
 ]
 
 [[package]]

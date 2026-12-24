@@ -70,16 +70,6 @@ pub(crate) async fn send_custom_server_request(
     http_client: &Arc<dyn http_client::HttpClient>,
 ) -> Result<(String, String)> {
     match provider {
-        settings::EditPredictionProvider::Ollama => {
-            let response = crate::ollama::make_request(
-                settings.clone(),
-                prompt,
-                stop_tokens,
-                http_client.clone(),
-            )
-            .await?;
-            Ok((response.response, response.created_at))
-        }
         _ => {
             let request = RawCompletionRequest {
                 model: settings.model.clone(),

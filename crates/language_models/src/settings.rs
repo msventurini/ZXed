@@ -7,7 +7,7 @@ use crate::provider::{
     anthropic, anthropic::AnthropicSettings, anthropic_compatible::AnthropicCompatibleSettings,
     bedrock, bedrock::AmazonBedrockSettings, cloud::ZedDotDevSettings,
     google::GoogleSettings, llama_cpp::LlamaCppSettings, lmstudio::LmStudioSettings, mistral,
-    mistral::MistralSettings, ollama::OllamaSettings, open_ai::OpenAiSettings,
+    mistral::MistralSettings, open_ai::OpenAiSettings,
     open_ai_compatible::OpenAiCompatibleSettings, open_router, open_router::OpenRouterSettings,
     opencode, opencode::OpenCodeSettings, resolve_custom_headers,
     vercel_ai_gateway::VercelAiGatewaySettings, x_ai::XAiSettings,
@@ -22,7 +22,6 @@ pub struct AllLanguageModelSettings {
     pub llama_cpp: LlamaCppSettings,
     pub lmstudio: LmStudioSettings,
     pub mistral: MistralSettings,
-    pub ollama: OllamaSettings,
     pub opencode: OpenCodeSettings,
     pub open_router: OpenRouterSettings,
     pub openai: OpenAiSettings,
@@ -55,7 +54,6 @@ impl settings::Settings for AllLanguageModelSettings {
         let llama_cpp = language_models.llama_cpp.unwrap();
         let lmstudio = language_models.lmstudio.unwrap();
         let mistral = language_models.mistral.unwrap();
-        let ollama = language_models.ollama.unwrap();
         let opencode = language_models.opencode.unwrap();
         let open_router = language_models.open_router.unwrap();
         let openai = language_models.openai.unwrap();
@@ -133,13 +131,6 @@ impl settings::Settings for AllLanguageModelSettings {
                     mistral.custom_headers,
                     mistral::RESERVED_HEADER_NAMES,
                 ),
-            },
-            ollama: OllamaSettings {
-                api_url: ollama.api_url.unwrap(),
-                auto_discover: ollama.auto_discover.unwrap_or(true),
-                available_models: ollama.available_models.unwrap_or_default(),
-                context_window: ollama.context_window,
-                custom_headers: custom_headers_from("Ollama", ollama.custom_headers, &[]),
             },
             opencode: OpenCodeSettings {
                 api_url: opencode.api_url.unwrap(),

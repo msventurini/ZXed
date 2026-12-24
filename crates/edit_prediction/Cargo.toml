@@ -44,7 +44,6 @@ language_model.workspace = true
 log.workspace = true
 lsp.workspace = true
 menu.workspace = true
-ollama.workspace = true
 postage.workspace = true
 project.workspace = true
 pulldown-cmark.workspace = true

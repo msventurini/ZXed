@@ -6,7 +6,6 @@ use collections::HashMap;
 use credentials_provider::CredentialsProvider;
 use gpui::{App, Context, Entity};
 use language_model::{LanguageModelProviderId, LanguageModelRegistry};
-use provider::deepseek::DeepSeekLanguageModelProvider;
 
 pub mod provider;
 mod settings;
@@ -215,14 +214,6 @@ fn register_language_model_providers(
     );
     registry.register_provider(
         Arc::new(LlamaCppLanguageModelProvider::new(
-            client.http_client(),
-            credentials_provider.clone(),
-            cx,
-        )),
-        cx,
-    );
-    registry.register_provider(
-        Arc::new(DeepSeekLanguageModelProvider::new(
             client.http_client(),
             credentials_provider.clone(),
             cx,

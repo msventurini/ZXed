@@ -5,7 +5,7 @@ use settings::RegisterSetting;
 
 use crate::provider::{
     anthropic, anthropic::AnthropicSettings, anthropic_compatible::AnthropicCompatibleSettings,
-    bedrock, bedrock::AmazonBedrockSettings, cloud::ZedDotDevSettings, deepseek::DeepSeekSettings,
+    bedrock, bedrock::AmazonBedrockSettings, cloud::ZedDotDevSettings,
     google::GoogleSettings, llama_cpp::LlamaCppSettings, lmstudio::LmStudioSettings, mistral,
     mistral::MistralSettings, ollama::OllamaSettings, open_ai::OpenAiSettings,
     open_ai_compatible::OpenAiCompatibleSettings, open_router, open_router::OpenRouterSettings,
@@ -18,7 +18,6 @@ pub struct AllLanguageModelSettings {
     pub anthropic: AnthropicSettings,
     pub anthropic_compatible: HashMap<Arc<str>, AnthropicCompatibleSettings>,
     pub bedrock: AmazonBedrockSettings,
-    pub deepseek: DeepSeekSettings,
     pub google: GoogleSettings,
     pub llama_cpp: LlamaCppSettings,
     pub lmstudio: LmStudioSettings,
@@ -52,7 +51,6 @@ impl settings::Settings for AllLanguageModelSettings {
         let anthropic = language_models.anthropic.unwrap();
         let anthropic_compatible = language_models.anthropic_compatible.unwrap();
         let bedrock = language_models.bedrock.unwrap();
-        let deepseek = language_models.deepseek.unwrap();
         let google = language_models.google.unwrap();
         let llama_cpp = language_models.llama_cpp.unwrap();
         let lmstudio = language_models.lmstudio.unwrap();
@@ -109,11 +107,6 @@ impl settings::Settings for AllLanguageModelSettings {
                 allow_global: bedrock.allow_global,
                 guardrail_identifier: bedrock.guardrail_identifier,
                 guardrail_version: bedrock.guardrail_version,
-            },
-            deepseek: DeepSeekSettings {
-                api_url: deepseek.api_url.unwrap(),
-                available_models: deepseek.available_models.unwrap_or_default(),
-                custom_headers: custom_headers_from("DeepSeek", deepseek.custom_headers, &[]),
             },
             google: GoogleSettings {
                 api_url: google.api_url.unwrap(),
